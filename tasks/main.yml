@@ -28,13 +28,6 @@
     groups: lxd
     append: yes
 
-- name: Create an ssh key for the user {{ edi_user }}.
-  ansible.builtin.user:
-    name: "{{ edi_user }}"
-    generate_ssh_key: yes
-    ssh_key_bits: 2048
-    ssh_key_file: .ssh/id_rsa
-
 - name: Add edi repository key for {{ ansible_distribution }}.
   ansible.builtin.copy:
     src: get-edi-io-archive-keyring.gpg.{{ ansible_distribution }}
